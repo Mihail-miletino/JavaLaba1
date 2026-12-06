@@ -1,3 +1,6 @@
 /Users/michail/IdeaProjects/Laba1/controller/src/main/java/controller/FacadeController.java
 /Users/michail/IdeaProjects/Laba1/controller/src/main/java/controller/category/CategoryBO.java
 /Users/michail/IdeaProjects/Laba1/controller/src/main/java/controller/news/NewsBO.java
+/Users/michail/IdeaProjects/Laba1/controller/src/main/java/controller/news/NewsInterface.java
+/Users/michail/IdeaProjects/Laba1/controller/src/main/java/controller/news/decor/NewsDecorator.java
+/Users/michail/IdeaProjects/Laba1/controller/src/main/java/controller/news/decor/PositiveNewsDecorator.java

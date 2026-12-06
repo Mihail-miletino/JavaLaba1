@@ -1,3 +1,6 @@
-controller/category/CategoryBO.class
+controller/news/decor/NewsDecorator.class
+controller/news/decor/PositiveNewsDecorator.class
+controller/news/NewsInterface.class
 controller/news/NewsBO.class
 controller/FacadeController.class
+controller/category/CategoryBO.class
