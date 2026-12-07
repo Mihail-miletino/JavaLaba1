@@ -1,6 +1,7 @@
 controller/news/decor/NewsDecorator.class
 controller/news/decor/PositiveNewsDecorator.class
 controller/news/NewsInterface.class
+controller/category/CategoryController.class
+controller/news/decor/NewsControllerLoggable.class
 controller/FacadeController.class
-controller/category/CategoryBO.class
 controller/news/NewsController.class

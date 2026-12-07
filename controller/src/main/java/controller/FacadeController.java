@@ -1,8 +1,9 @@
 package controller;
 
-import controller.category.CategoryBO;
+import controller.category.CategoryController;
 import controller.news.NewsController;
 import controller.news.NewsInterface;
+import controller.news.decor.NewsControllerLoggable;
 import controller.news.decor.PositiveNewsDecorator;
 import model.Category;
 import model.News;
@@ -13,52 +14,41 @@ import java.util.ArrayList;
 import java.util.List;
 
 public class FacadeController {
-    private final CategoryBO categoryBO = new CategoryBO();
+    private final CategoryController categoryController = new CategoryController();
 
-    // 5.2. Заменили тип поля на Интерфейс
-    private NewsInterface newsController;
+    // 5.2 Заменили тип поля на Интерфейс
+    private final NewsInterface newsController;
 
     public FacadeController() {
-        // 5.3. Создаем экземпляр с декоратором или без, используя метод проверки даты
+        // 5.3 Доработка создания экземпляра с использованием метода isNewYearSoon()
+        NewsInterface baseController = new NewsController();
+
+        // Оборачиваем в логирование/кэш (Задача 2)
+        NewsInterface loggableController = new NewsControllerLoggable(baseController);
+
+        // Оборачиваем в декоратор позитива (если нужно)
         if (isNewYearSoon()) {
-            this.newsController = new PositiveNewsDecorator(new NewsController());
+            this.newsController = new PositiveNewsDecorator(loggableController);
         } else {
-            this.newsController = new NewsController();
+            this.newsController = loggableController;
         }
     }
 
-    // 5.1. Метод проверки текущей даты (меньше месяца до конца года)
+    // 5.1 Метод проверки текущей даты
     public boolean isNewYearSoon() {
         LocalDate today = LocalDate.now();
-        // Если месяц Декабрь и осталось меньше 31 дня (то есть мы просто в декабре)
-        return today.getMonth() == Month.DECEMBER;
-        // В идеале: return today.plusMonths(1).getYear() > today.getYear();
-        // Но для простоты и чтобы это можно было проверить, оставим декабрь.
+        return today.getMonth() == Month.DECEMBER; // Декабрь -> меньше месяца до НГ
     }
 
-    // --- Делегирование методов в newsController ---
-    public List<News> getAllNews() {
-        return newsController.getAll();
-    }
-
-    public News addNews(String title, String text, int categoryId) {
-        return newsController.create(title, text, categoryId);
-    }
-
-    public News getNewsById(int id) {
-        return newsController.getById(id);
-    }
+    // --- Делегирование в контроллер новостей ---
+    public List<News> getAllNews() { return newsController.getAll(); }
+    public News addNews(String title, String text, int categoryId) { return newsController.create(title, text, categoryId); }
+    public News getNewsById(int id) { return newsController.getById(id); }
 
     public List<News> searchNewsByKeywords(String keyword) {
-        List<News> targetNews = new ArrayList<>();
+        List<News> targetNews = new ArrayList<>(newsController.searchByKeywords(keyword));
+        List<Category> categoriesByKeyword = categoryController.searchByKeywords(keyword);
 
-        // 1 и 2. Получить список БО Новость по ключевым словам (через декоратор)
-        targetNews.addAll(newsController.searchByKeywords(keyword));
-
-        // 3. Получить список БО Категория по ключевым словам
-        List<Category> categoriesByKeyword = categoryBO.searchByKeywords(keyword);
-
-        // 4 и 5. Извлечь из категорий все БО Новость (исключить повторы)
         for (Category category : categoriesByKeyword) {
             List<News> newsInCategory = newsController.getAll().stream()
                     .filter(n -> n.getCategoryId() == category.getId())
@@ -73,8 +63,8 @@ public class FacadeController {
         return targetNews;
     }
 
-    // --- Делегирование методов для категорий ---
-    public List<Category> getAllCategories() { return categoryBO.getAllCategories(); }
-    public Category addCategory(String name) { return categoryBO.addCategory(name); }
-    public List<Category> getCategoriesWithNews() { return categoryBO.getCategoriesWithNews(); }
+    // --- Делегирование в контроллер категорий ---
+    public List<Category> getAllCategories() { return categoryController.getAll(); }
+    public Category addCategory(String name) { return categoryController.create(name); }
+    public List<Category> getCategoriesWithNews() { return categoryController.getCategoriesWithNews(); }
 }
