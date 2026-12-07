@@ -9,33 +9,52 @@ public class News {
     private String imageUrl;
     private LocalDateTime publishDate;
     private int likes;
-    private int categoryId; // Связь с категорией
+    private int categoryId;
+
+    // Бизнес-флаг
+    private boolean isPublished = false;
 
     public News() {}
 
-    public News(int id, String title, String text, String imageUrl, LocalDateTime publishDate, int likes, int categoryId) {
-        this.id = id;
+    // Конструктор для бизнеса (без id, id назначает контроллер)
+    public News(String title, String text, int categoryId) {
         this.title = title;
         this.text = text;
-        this.imageUrl = imageUrl;
-        this.publishDate = publishDate;
-        this.likes = likes;
         this.categoryId = categoryId;
+        this.publishDate = LocalDateTime.now();
+        this.likes = 0;
+        this.imageUrl = "";
     }
 
-    // Геттеры и сеттеры для всех полей
+    // --- БИЗНЕС-ПРАВИЛА (Задача 3) ---
+
+    public void publish() {
+        if (this.title == null || this.title.trim().isEmpty()) {
+            throw new IllegalStateException("Нельзя опубликовать новость без заголовка");
+        }
+        this.isPublished = true;
+    }
+
+    public void changeTitle(String newTitle) {
+        if (this.isPublished) {
+            throw new IllegalStateException("Нельзя менять заголовок опубликованной новости");
+        }
+        if (newTitle == null || newTitle.trim().isEmpty()) {
+            throw new IllegalArgumentException("Заголовок не может быть пустым");
+        }
+        this.title = newTitle;
+    }
+
+    // Геттеры и сеттеры (сеттеры оставляем только для мапперов БД)
     public int getId() { return id; }
     public void setId(int id) { this.id = id; }
     public String getTitle() { return title; }
-    public void setTitle(String title) { this.title = title; }
     public String getText() { return text; }
-    public void setText(String text) { this.text = text; }
     public String getImageUrl() { return imageUrl; }
-    public void setImageUrl(String imageUrl) { this.imageUrl = imageUrl; }
     public LocalDateTime getPublishDate() { return publishDate; }
-    public void setPublishDate(LocalDateTime publishDate) { this.publishDate = publishDate; }
     public int getLikes() { return likes; }
-    public void setLikes(int likes) { this.likes = likes; }
     public int getCategoryId() { return categoryId; }
-    public void setCategoryId(int categoryId) { this.categoryId = categoryId; }
+    public boolean isPublished() { return isPublished; }
+    public void setPublished(boolean published) { isPublished = published; }
+    public void setText(String text) { this.text = text; }
 }

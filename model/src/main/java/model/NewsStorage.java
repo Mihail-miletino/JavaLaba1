@@ -1,6 +1,5 @@
 package model;
 
-import java.time.LocalDateTime;
 import java.util.ArrayList;
 import java.util.List;
 import java.util.Map;
@@ -15,27 +14,14 @@ public class NewsStorage {
     private NewsStorage() {}
     public static NewsStorage getInstance() { return INSTANCE; }
 
-    public News add(String title, String text, int categoryId) {
-        int id = idCounter.incrementAndGet();
-        News news = new News(id, title, text, "", LocalDateTime.now(), 0, categoryId);
-        newsMap.put(id, news);
+    public News save(News news) {
+        if (news.getId() == 0) {
+            news.setId(idCounter.incrementAndGet());
+        }
+        newsMap.put(news.getId(), news);
         return news;
     }
 
     public News getById(int id) { return newsMap.get(id); }
     public List<News> getAll() { return new ArrayList<>(newsMap.values()); }
-
-    public boolean delete(int id) {
-        return newsMap.remove(id) != null;
-    }
-
-    public News update(int id, String title, String text) {
-        News news = newsMap.get(id);
-        if (news != null) {
-            news.setTitle(title);
-            news.setText(text);
-            return news;
-        }
-        return null;
-    }
 }

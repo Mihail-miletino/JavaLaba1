@@ -11,23 +11,9 @@ public abstract class NewsDecorator implements NewsInterface {
         this.wrapped = wrapped;
     }
 
-    @Override
-    public List<News> getAllNews() {
-        return wrapped.getAllNews();
-    }
-
-    @Override
-    public List<News> searchByKeywords(String keyword) {
-        return wrapped.searchByKeywords(keyword);
-    }
-
-    @Override
-    public News addNews(String title, String text, int categoryId) {
-        return wrapped.addNews(title, text, categoryId);
-    }
-
-    @Override
-    public News getNewsById(int id) {
-        return wrapped.getNewsById(id);
-    }
+    @Override public List<News> getAll() { return wrapped.getAll(); }
+    @Override public News getById(int id) { return wrapped.getById(id); }
+    @Override public News create(String title, String text, int categoryId) { return wrapped.create(title, text, categoryId); }
+    @Override public void delete(int id) { wrapped.delete(id); }
+    @Override public List<News> searchByKeywords(String keyword) { return wrapped.searchByKeywords(keyword); }
 }

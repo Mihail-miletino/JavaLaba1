@@ -1,7 +1,7 @@
 package controller;
 
 import controller.category.CategoryBO;
-import controller.news.NewsBO;
+import controller.news.NewsController;
 import controller.news.NewsInterface;
 import controller.news.decor.PositiveNewsDecorator;
 import model.Category;
@@ -21,9 +21,9 @@ public class FacadeController {
     public FacadeController() {
         // 5.3. Создаем экземпляр с декоратором или без, используя метод проверки даты
         if (isNewYearSoon()) {
-            this.newsController = new PositiveNewsDecorator(new NewsBO());
+            this.newsController = new PositiveNewsDecorator(new NewsController());
         } else {
-            this.newsController = new NewsBO();
+            this.newsController = new NewsController();
         }
     }
 
@@ -38,15 +38,15 @@ public class FacadeController {
 
     // --- Делегирование методов в newsController ---
     public List<News> getAllNews() {
-        return newsController.getAllNews();
+        return newsController.getAll();
     }
 
     public News addNews(String title, String text, int categoryId) {
-        return newsController.addNews(title, text, categoryId);
+        return newsController.create(title, text, categoryId);
     }
 
     public News getNewsById(int id) {
-        return newsController.getNewsById(id);
+        return newsController.getById(id);
     }
 
     public List<News> searchNewsByKeywords(String keyword) {
@@ -60,7 +60,7 @@ public class FacadeController {
 
         // 4 и 5. Извлечь из категорий все БО Новость (исключить повторы)
         for (Category category : categoriesByKeyword) {
-            List<News> newsInCategory = newsController.getAllNews().stream()
+            List<News> newsInCategory = newsController.getAll().stream()
                     .filter(n -> n.getCategoryId() == category.getId())
                     .toList();
 

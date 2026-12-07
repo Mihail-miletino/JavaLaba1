@@ -7,17 +7,15 @@ import java.util.List;
 import java.util.stream.Collectors;
 
 public class PositiveNewsDecorator extends NewsDecorator {
-    private static final List<String> BAD_WORDS = Arrays.asList(
-            "смерть", "война", "трагедия", "кризис", "катастрофа", "убийство"
-    );
+    private static final List<String> BAD_WORDS = Arrays.asList("смерть", "война", "трагедия", "кризис");
 
     public PositiveNewsDecorator(NewsInterface wrapped) {
         super(wrapped);
     }
 
     @Override
-    public List<News> getAllNews() {
-        return filterPositive(super.getAllNews());
+    public List<News> getAll() {
+        return filterPositive(super.getAll());
     }
 
     @Override
