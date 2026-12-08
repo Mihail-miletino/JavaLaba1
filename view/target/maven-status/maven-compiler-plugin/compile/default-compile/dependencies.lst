@@ -1,5 +1,5 @@
-classpath:/Users/michail/IdeaProjects/Laba1/controller/target/controller-1.0-SNAPSHOT.jar	10754:1796604937887
-classpath:/Users/michail/IdeaProjects/Laba1/model/target/model-1.0-SNAPSHOT.jar	5155:1796604937519
+classpath:/Users/michail/IdeaProjects/Laba1/controller/target/controller-1.0-SNAPSHOT.jar	10821:1796729992983
+classpath:/Users/michail/IdeaProjects/Laba1/model/target/model-1.0-SNAPSHOT.jar	9535:1796729992556
 classpath:/Users/michail/.m2/repository/org/jboss/resteasy/resteasy-jaxrs/3.9.3.Final/resteasy-jaxrs-3.9.3.Final.jar	1062845:1795263020995
 classpath:/Users/michail/.m2/repository/org/jboss/spec/javax/ws/rs/jboss-jaxrs-api_2.1_spec/1.0.3.Final/jboss-jaxrs-api_2.1_spec-1.0.3.Final.jar	147070:1795263020969
 classpath:/Users/michail/.m2/repository/org/jboss/spec/javax/xml/bind/jboss-jaxb-api_2.3_spec/1.0.1.Final/jboss-jaxb-api_2.3_spec-1.0.1.Final.jar	131532:1795263020286

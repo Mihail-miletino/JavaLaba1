@@ -1,43 +1,43 @@
 package controller.news;
 
 import model.News;
-import model.NewsStorage;
+import repository.NewsRepository;
 import java.util.List;
 import java.util.stream.Collectors;
 
 public class NewsController implements NewsInterface {
-    private final NewsStorage storage = NewsStorage.getInstance();
+    private final NewsRepository repository = new NewsRepository();
 
     @Override
     public List<News> getAll() {
-        return storage.getAll();
+        return repository.findAll();
     }
 
     @Override
     public News getById(int id) {
-        return storage.getById(id);
+        return repository.findById(id);
     }
 
     @Override
     public News create(String title, String text, int categoryId) {
-        // 1. Создаем объект (тут могут вылететь ошибки бизнес-логики, если title пустой, но лучше через publish)
-        News news = new News(title, text, categoryId);
-        // 2. Применяем бизнес-правило публикации (Задача 3)
-        news.publish();
-        // 3. Сохраняем
-        return storage.save(news);
+        News news = new News();
+        news.setTitle(title);
+        news.setText(text);
+        news.setCategoryId(categoryId);
+        news.publish(); // Бизнес-правило из лабы №5
+        return repository.save(news);
     }
 
     @Override
     public void delete(int id) {
-        // Для простоты лабы можно не реализовывать полное удаление
+        // В рамках лабы можно оставить пустым или добавить метод в репозиторий
     }
 
     @Override
     public List<News> searchByKeywords(String keyword) {
         return getAll().stream()
-                .filter(n -> n.getTitle().toLowerCase().contains(keyword.toLowerCase()) ||
-                        n.getText().toLowerCase().contains(keyword.toLowerCase()))
+                .filter(n -> (n.getTitle() != null && n.getTitle().toLowerCase().contains(keyword.toLowerCase())) ||
+                        (n.getText() != null && n.getText().toLowerCase().contains(keyword.toLowerCase())))
                 .collect(Collectors.toList());
     }
 }

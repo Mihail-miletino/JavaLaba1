@@ -1,22 +1,21 @@
 package controller.category;
 
 import model.Category;
-import model.CategoryStorage;
 import model.News;
-import model.NewsStorage;
-
+import repository.CategoryRepository;
+import repository.NewsRepository;
 import java.util.List;
 import java.util.stream.Collectors;
 
 public class CategoryController {
-    private final CategoryStorage storage = CategoryStorage.getInstance();
-    private final NewsStorage newsStorage = NewsStorage.getInstance();
+    private final CategoryRepository repository = new CategoryRepository();
+    private final NewsRepository newsRepository = new NewsRepository();
 
-    public List<Category> getAll() { return storage.getAll(); }
-    public Category create(String name) { return storage.add(name); }
+    public List<Category> getAll() { return repository.findAll(); }
+    public Category create(String name) { return repository.save(name); }
 
     public List<Category> getCategoriesWithNews() {
-        List<News> allNews = newsStorage.getAll();
+        List<News> allNews = newsRepository.findAll();
         return getAll().stream()
                 .filter(c -> allNews.stream().anyMatch(n -> n.getCategoryId() == c.getId()))
                 .collect(Collectors.toList());
