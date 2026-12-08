@@ -1,64 +1,76 @@
 package repository;
 
+import dao.IDao;
 import model.News;
 import model.nosql.NewsContentDO;
+import model.nosql.dao.NoSqlDao;
 import model.sql.NewsDO;
+import model.sql.dao.SqlDao;
+
 import java.util.ArrayList;
 import java.util.List;
-import java.util.Map;
-import java.util.concurrent.ConcurrentHashMap;
-import java.util.concurrent.atomic.AtomicInteger;
 
 public class NewsRepository {
-    // Имитация SQL таблицы
-    private static final Map<Integer, NewsDO> SQL_DB = new ConcurrentHashMap<>();
-    // Имитация NoSQL коллекции
-    private static final Map<Integer, NewsContentDO> NOSQL_DB = new ConcurrentHashMap<>();
-    private static final AtomicInteger idCounter = new AtomicInteger(0);
+    // Заменили Map на DAO (Слайд 4)
+    private final IDao<NewsDO, Integer> sqlDao;
+    private final IDao<NewsContentDO, Integer> nosqlDao;
 
-    // Добавление тестовых данных (Задача 3)
-    static {
-        NewsDO n1 = new NewsDO(1, "Тестовая новость 1", 1, true);
-        SQL_DB.put(1, n1);
-        NOSQL_DB.put(1, new NewsContentDO(1, "Текст первой новости", 10));
+    public NewsRepository() {
+        this.sqlDao = new SqlDao();
+        this.nosqlDao = new NoSqlDao();
+        initTestData(); // Вызов тестовых данных
+    }
 
-        NewsDO n2 = new NewsDO(2, "Тестовая новость 2", 2, true);
-        SQL_DB.put(2, n2);
-        NOSQL_DB.put(2, new NewsContentDO(2, "Текст второй новости", 5));
+    private void initTestData() {
+        // Если в БД нет ни одной новости, создаем тестовые
+        if (sqlDao.findAll().isEmpty()) {
+            News n1 = new News();
+            n1.setTitle("Тестовая новость из SQLite");
+            n1.setText("Контент сохранен в файл news.db и в MongoDB (или эмуляторе)");
+            n1.setCategoryId(1);
+            n1.publish();
+            save(n1);
 
-        idCounter.set(2);
+            System.out.println("Тестовые данные успешно добавлены в БД!");
+        }
     }
 
     public List<News> findAll() {
         List<News> result = new ArrayList<>();
-        for (NewsDO sqlData : SQL_DB.values()) {
-            NewsContentDO nosqlData = NOSQL_DB.get(sqlData.getId());
-            result.add(new News(sqlData, nosqlData));
+        // Берем все метаданные из SQL
+        List<NewsDO> sqlData = sqlDao.findAll();
+
+        // Для каждого id ищем контент в NoSQL
+        for (NewsDO nDo : sqlData) {
+            NewsContentDO contentDo = nosqlDao.findById(nDo.getId());
+            result.add(new News(nDo, contentDo));
         }
         return result;
     }
 
     public News findById(int id) {
-        NewsDO sqlData = SQL_DB.get(id);
-        if (sqlData == null) return null;
-        return new News(sqlData, NOSQL_DB.get(id));
+        NewsDO nDo = sqlDao.findById(id);
+        if (nDo == null) return null;
+        return new News(nDo, nosqlDao.findById(id));
     }
 
     public News save(News news) {
-        int id = news.getId();
-        if (id == 0) {
-            id = idCounter.incrementAndGet();
-            news.setId(id);
-        }
+        // 1. Сохраняем в SQL и получаем сгенерированный ID
+        NewsDO nDo = new NewsDO(news.getId(), news.getTitle(), news.getCategoryId(), news.isPublished());
+        sqlDao.save(nDo);
 
-        // Сохраняем в SQL часть
-        NewsDO sqlData = new NewsDO(id, news.getTitle(), news.getCategoryId(), news.isPublished());
-        SQL_DB.put(id, sqlData);
+        // 2. Присваиваем ID объекту News (вдруг он был 0)
+        news.setId(nDo.getId());
 
-        // Сохраняем в NoSQL часть
-        NewsContentDO nosqlData = new NewsContentDO(id, news.getText(), news.getLikes());
-        NOSQL_DB.put(id, nosqlData);
+        // 3. Сохраняем контент в NoSQL по этому ID
+        NewsContentDO contentDo = new NewsContentDO(news.getId(), news.getText(), news.getLikes());
+        nosqlDao.save(contentDo);
 
         return news;
+    }
+
+    public void delete(int id) {
+        sqlDao.deleteById(id);
+        nosqlDao.deleteById(id);
     }
 }

@@ -1,8 +1,11 @@
+/Users/michail/IdeaProjects/Laba1/model/src/main/java/dao/IDao.java
 /Users/michail/IdeaProjects/Laba1/model/src/main/java/model/Category.java
 /Users/michail/IdeaProjects/Laba1/model/src/main/java/model/CategoryStorage.java
 /Users/michail/IdeaProjects/Laba1/model/src/main/java/model/News.java
 /Users/michail/IdeaProjects/Laba1/model/src/main/java/model/NewsStorage.java
 /Users/michail/IdeaProjects/Laba1/model/src/main/java/model/nosql/NewsContentDO.java
+/Users/michail/IdeaProjects/Laba1/model/src/main/java/model/nosql/dao/NoSqlDao.java
 /Users/michail/IdeaProjects/Laba1/model/src/main/java/model/sql/NewsDO.java
+/Users/michail/IdeaProjects/Laba1/model/src/main/java/model/sql/dao/SqlDao.java
 /Users/michail/IdeaProjects/Laba1/model/src/main/java/repository/CategoryRepository.java
 /Users/michail/IdeaProjects/Laba1/model/src/main/java/repository/NewsRepository.java

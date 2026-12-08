@@ -1,8 +1,11 @@
 repository/CategoryRepository.class
 model/nosql/NewsContentDO.class
+model/sql/dao/SqlDao.class
+dao/IDao.class
 model/sql/NewsDO.class
 model/Category.class
 model/NewsStorage.class
 model/CategoryStorage.class
+model/nosql/dao/NoSqlDao.class
 repository/NewsRepository.class
 model/News.class
